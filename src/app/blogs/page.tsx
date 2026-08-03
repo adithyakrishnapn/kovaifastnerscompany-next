@@ -3,6 +3,9 @@ import Link from "next/link";
 import { getBlogs } from "@/lib/blogs";
 import BlogImage from "@/components/BlogImage";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: "Insights & Technical Guides | Kovai Fastners Company",
   description:

@@ -101,10 +101,61 @@ const MOCK_BLOGS: BlogPost[] = [
   }
 ];
 
+function toIsoString(value: unknown, fallback: string): string {
+  if (typeof value === "string" && value.trim()) {
+    return value;
+  }
+
+  if (value && typeof value === "object") {
+    const timestamp = value as {
+      toDate?: () => Date;
+      seconds?: number;
+      nanoseconds?: number;
+    };
+
+    if (typeof timestamp.toDate === "function") {
+      return timestamp.toDate().toISOString();
+    }
+
+    if (typeof timestamp.seconds === "number") {
+      return new Date(timestamp.seconds * 1000).toISOString();
+    }
+  }
+
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString();
+  }
+
+  return fallback;
+}
+
+function normalizeBlogPost(data: Partial<BlogPost> & { id: string }): BlogPost {
+  const now = new Date().toISOString();
+
+  return {
+    id: data.id,
+    title: typeof data.title === "string" && data.title.trim() ? data.title : "Untitled post",
+    slug: typeof data.slug === "string" && data.slug.trim() ? data.slug : data.id,
+    excerpt: typeof data.excerpt === "string" ? data.excerpt : "",
+    content: typeof data.content === "string" ? data.content : "",
+    category: typeof data.category === "string" && data.category.trim() ? data.category : "General",
+    author: typeof data.author === "string" && data.author.trim() ? data.author : "Kovai Fastners Team",
+    coverImage: typeof data.coverImage === "string" && data.coverImage.trim() ? data.coverImage : undefined,
+    status: data.status === "published" ? "published" : "draft",
+    createdAt: toIsoString(data.createdAt, now),
+    updatedAt: toIsoString(data.updatedAt, now),
+    publishedAt: data.publishedAt ? toIsoString(data.publishedAt, now) : undefined,
+  };
+}
+
+function normalizeMockBlogs(blogs: BlogPost[]): BlogPost[] {
+  return blogs.map((blog) => normalizeBlogPost(blog));
+}
+
 export async function getBlogs(): Promise<BlogPost[]> {
   if (!adminDb) {
     console.log("Using mock blogs (Firebase Admin SDK not initialized)");
-    return MOCK_BLOGS;
+    return normalizeMockBlogs(MOCK_BLOGS);
   }
 
   try {
@@ -113,7 +164,7 @@ export async function getBlogs(): Promise<BlogPost[]> {
       .get();
 
     if (blogsSnap.empty) {
-      return MOCK_BLOGS;
+      return normalizeMockBlogs(MOCK_BLOGS);
     }
 
     const blogs: BlogPost[] = [];
@@ -126,18 +177,19 @@ export async function getBlogs(): Promise<BlogPost[]> {
 
     // Filter published posts and sort by createdAt descending in memory
     return blogs
-      .filter((b) => b.status === "published")
+      .map((blog) => normalizeBlogPost(blog))
+      .filter((blog) => blog.status === "published")
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   } catch (error) {
     console.error("Error fetching blogs from Firestore:", error);
-    return MOCK_BLOGS;
+    return normalizeMockBlogs(MOCK_BLOGS);
   }
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
   if (!adminDb) {
     const mock = MOCK_BLOGS.find((b) => b.slug === slug);
-    return mock || null;
+    return mock ? normalizeBlogPost(mock) : null;
   }
 
   try {
@@ -149,7 +201,7 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
 
     if (blogsSnap.empty) {
       const mock = MOCK_BLOGS.find((b) => b.slug === slug);
-      return mock || null;
+      return mock ? normalizeBlogPost(mock) : null;
     }
 
     let blog: BlogPost | null = null;
@@ -160,10 +212,10 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
       } as BlogPost;
     });
 
-    return blog;
+    return blog ? normalizeBlogPost(blog) : null;
   } catch (error) {
     console.error(`Error fetching blog by slug ${slug}:`, error);
     const mock = MOCK_BLOGS.find((b) => b.slug === slug);
-    return mock || null;
+    return mock ? normalizeBlogPost(mock) : null;
   }
 }

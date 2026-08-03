@@ -34,11 +34,8 @@ export const metadata: Metadata = {
   keywords:
     "Kovai Fasteners, industrial fasteners, stainless steel rivets, metal screws, Coimbatore fasteners, Tamil Nadu, fastening solutions, high-quality fasteners, bolts and nuts, rivets manufacturer India",
   icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/img/fav.png?v=2", type: "image/png", sizes: "32x32" },
-    ],
-    apple: "/img/fav.png?v=2",
+    icon: [{ url: "/img/fav.png", type: "image/png", sizes: "any" }],
+    apple: "/img/fav.png",
   },
 };
 

@@ -63,7 +63,7 @@ export default function Footer() {
                   <img
                     className="img-fluid rounded bg-light p-1"
                     src="/img/3.jpg"
-                    alt=""
+                    alt="Kovai Fastners product gallery image 1"
                   />
                 </Link>
               </div>
@@ -72,7 +72,7 @@ export default function Footer() {
                   <img
                     className="img-fluid rounded bg-light p-1"
                     src="/img/4.jpg"
-                    alt=""
+                    alt="Kovai Fastners product gallery image 2"
                   />
                 </Link>
               </div>
@@ -81,7 +81,7 @@ export default function Footer() {
                   <img
                     className="img-fluid rounded bg-light p-1"
                     src="/img/6.jpg"
-                    alt=""
+                    alt="Kovai Fastners product gallery image 3"
                   />
                 </Link>
               </div>

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getBlogs } from "@/lib/blogs";
 import BlogImage from "@/components/BlogImage";
+import { SITE_LOGO_URL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -47,13 +48,13 @@ export default async function BlogsPage(props: PageProps) {
     "@type": "Blog",
     "name": "Kovai Fastners Company Blog",
     "description": "Insights, technical guides, and announcements regarding industrial fasteners manufacturing, engineering, and metallurgy.",
-    "url": `${process.env.NEXT_PUBLIC_APP_URL || "https://kovaifastners.com"}/blogs`,
+    "url": `${SITE_URL}/blogs`,
     "publisher": {
       "@type": "Organization",
       "name": "Kovai Fastners Company",
       "logo": {
         "@type": "ImageObject",
-        "url": `${process.env.NEXT_PUBLIC_APP_URL || "https://kovaifastners.com"}/img/logo.jpg`
+        "url": SITE_LOGO_URL
       }
     },
     "blogPost": filteredBlogs.map((blog) => ({
@@ -66,7 +67,7 @@ export default async function BlogsPage(props: PageProps) {
         "@type": "Person",
         "name": blog.author
       },
-      "url": `${process.env.NEXT_PUBLIC_APP_URL || "https://kovaifastners.com"}/blogs/${blog.slug}`
+      "url": `${SITE_URL}/blogs/${blog.slug}`
     }))
   };
 

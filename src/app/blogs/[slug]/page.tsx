@@ -5,6 +5,7 @@ import { getBlogBySlug } from "@/lib/blogs";
 import { adminDb } from "@/lib/firebaseAdminApp";
 import { FieldValue } from "firebase-admin/firestore";
 import BlogImage from "@/components/BlogImage";
+import { SITE_LOGO_URL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -28,7 +29,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const cleanDescription = blog.excerpt || 
     blog.content.replace(/<[^>]*>/g, "").substring(0, 160);
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://kovaifastners.com";
+  const appUrl = SITE_URL;
 
   return {
     title: `${blog.title} | Kovai Fastners Blog`,
@@ -73,7 +74,7 @@ export default async function BlogDetailPage(props: PageProps) {
     }
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://kovaifastners.com";
+  const appUrl = SITE_URL;
 
   // JSON-LD structured data for article SEO
   const jsonLd = {
@@ -92,7 +93,7 @@ export default async function BlogDetailPage(props: PageProps) {
       "name": "Kovai Fastners Company",
       "logo": {
         "@type": "ImageObject",
-        "url": `${appUrl}/img/logo.jpg`
+        "url": SITE_LOGO_URL
       }
     },
     "mainEntityOfPage": {

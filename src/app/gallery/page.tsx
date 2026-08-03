@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { getGalleryItems } from "@/lib/gallery";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Gallery | Kovai Fastners Company - Our Products & Manufacturing",
@@ -17,7 +18,7 @@ export default async function Gallery() {
     "@type": "ImageGallery",
     "name": "Kovai Fastners Company Gallery",
     "description": "Photos of our manufacturing facility, machinery, and finished industrial fasteners.",
-    "url": `${process.env.NEXT_PUBLIC_APP_URL || "https://kovaifastners.com"}/gallery`,
+    "url": `${SITE_URL}/gallery`,
     "image": galleryItems.map((item) => item.imageUrl),
   };
 

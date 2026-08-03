@@ -100,7 +100,11 @@ export default function About() {
           <div className="row g-5 align-items-center">
             <div className="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
               <div className="about-img position-relative overflow-hidden p-5 pe-0">
-                <img className="img-fluid w-100" src="/img/about.jpg" alt="" />
+                <img
+                  className="img-fluid w-100"
+                  src="/img/about.jpg"
+                  alt="Industrial fastener manufacturing facility"
+                />
               </div>
             </div>
             <div className="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
@@ -176,7 +180,7 @@ export default function About() {
                   <img
                     className="img-fluid rounded w-100"
                     src="/img/call-to-action.jpg"
-                    alt=""
+                    alt="Industrial fastener consultation and enquiry support"
                   />
                 </div>
                 <div className="col-lg-6 wow fadeIn" data-wow-delay="0.5s">

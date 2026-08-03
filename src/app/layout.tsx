@@ -6,6 +6,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Spinner from "@/components/Spinner";
 import { Providers } from "./providers";
+import {
+  SITE_ADDRESS,
+  SITE_DESCRIPTION,
+  SITE_LOGO_URL,
+  SITE_NAME,
+  SITE_OG_IMAGE_URL,
+  SITE_PHONE,
+  SITE_URL,
+} from "@/lib/site";
 
 const heebo = Heebo({
   subsets: ["latin"],
@@ -21,8 +30,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Kovai Fastners Company | Leading Industrial Fasteners Manufacturer",
-  description:
-    "Kovai Fastners Company is a trusted manufacturer, supplier, and trader of high-quality industrial fasteners, including stainless steel rivets, metal screws, and more. Based in Coimbatore, Tamil Nadu, India.",
+  description: SITE_DESCRIPTION,
   keywords:
     "Kovai Fasteners, industrial fasteners, stainless steel rivets, metal screws, Coimbatore fasteners, Tamil Nadu, fastening solutions, high-quality fasteners, bolts and nuts, rivets manufacturer India",
   icons: {
@@ -42,6 +50,31 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${heebo.variable} ${inter.variable}`}>
       <head>
+        <link rel="canonical" href={SITE_URL} />
+        <meta
+          property="og:title"
+          content="Kovai Fastners Company | Leading Industrial Fasteners Manufacturer"
+        />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta property="og:image" content={SITE_OG_IMAGE_URL} />
+        <meta property="og:type" content="website" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: SITE_URL,
+              logo: SITE_LOGO_URL,
+              telephone: SITE_PHONE,
+              address: {
+                "@type": "PostalAddress",
+                ...SITE_ADDRESS,
+              },
+            }),
+          }}
+        />
         <link
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
           rel="stylesheet"

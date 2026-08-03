@@ -137,7 +137,11 @@ export default async function Home() {
           <div className="row g-5 align-items-center">
             <div className="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
               <div className="about-img position-relative overflow-hidden p-5 pe-0">
-                <img className="img-fluid w-100" src="/img/about.jpg" alt="" />
+                <img
+                  className="img-fluid w-100"
+                  src="/img/about.jpg"
+                  alt="Industrial fastener manufacturing facility"
+                />
               </div>
             </div>
             <div className="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
@@ -238,7 +242,11 @@ export default async function Home() {
                   <div className="property-item rounded overflow-hidden">
                     <div className="position-relative overflow-hidden">
                       <Link href="/products">
-                        <img className="img-fluid" src="/img/final/1.png" alt="" />
+                        <img
+                          className="img-fluid"
+                          src="/img/final/1.png"
+                          alt="Radius Head Screw fastener"
+                        />
                       </Link>
                       <div className="bg-primary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">
                         Product
@@ -253,7 +261,11 @@ export default async function Home() {
                   <div className="property-item rounded overflow-hidden">
                     <div className="position-relative overflow-hidden">
                       <Link href="/products">
-                        <img className="img-fluid" src="/img/final/2.png" alt="" />
+                        <img
+                          className="img-fluid"
+                          src="/img/final/2.png"
+                          alt="Square Head Screw fastener"
+                        />
                       </Link>
                       <div className="bg-primary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">
                         Product
@@ -268,7 +280,11 @@ export default async function Home() {
                   <div className="property-item rounded overflow-hidden">
                     <div className="position-relative overflow-hidden">
                       <Link href="/products">
-                        <img className="img-fluid" src="/img/final/3.png" alt="" />
+                        <img
+                          className="img-fluid"
+                          src="/img/final/3.png"
+                          alt="Round Head Ball Screw fastener"
+                        />
                       </Link>
                       <div className="bg-primary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">
                         Product
@@ -283,7 +299,11 @@ export default async function Home() {
                   <div className="property-item rounded overflow-hidden">
                     <div className="position-relative overflow-hidden">
                       <Link href="/products">
-                        <img className="img-fluid" src="/img/final/4.png" alt="" />
+                        <img
+                          className="img-fluid"
+                          src="/img/final/4.png"
+                          alt="Industrial square head screw fastener"
+                        />
                       </Link>
                       <div className="bg-primary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">
                         Product
@@ -298,7 +318,11 @@ export default async function Home() {
                   <div className="property-item rounded overflow-hidden">
                     <div className="position-relative overflow-hidden">
                       <Link href="/products">
-                        <img className="img-fluid" src="/img/final/5.png" alt="" />
+                        <img
+                          className="img-fluid"
+                          src="/img/final/5.png"
+                          alt="Square Head Ball Screw fastener"
+                        />
                       </Link>
                       <div className="bg-primary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">
                         Product
@@ -313,7 +337,11 @@ export default async function Home() {
                   <div className="property-item rounded overflow-hidden">
                     <div className="position-relative overflow-hidden">
                       <Link href="/products">
-                        <img className="img-fluid" src="/img/final/6.png" alt="" />
+                        <img
+                          className="img-fluid"
+                          src="/img/final/6.png"
+                          alt="Round Head Ball Screw fastener"
+                        />
                       </Link>
                       <div className="bg-primary rounded text-white position-absolute start-0 top-0 m-4 py-1 px-3">
                         Product
@@ -350,7 +378,7 @@ export default async function Home() {
                   <img
                     className="img-fluid rounded w-100"
                     src="/img/call-to-action.jpg"
-                    alt=""
+                    alt="Industrial fastener consultation and enquiry support"
                   />
                 </div>
                 <div className="col-lg-6 wow fadeIn" data-wow-delay="0.5s">

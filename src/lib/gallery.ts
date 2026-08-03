@@ -1,4 +1,4 @@
-import { adminDb } from "./firebaseAdmin";
+import { adminDb } from "./firebaseAdminApp";
 
 export interface GalleryItem {
   id: string;

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb, adminAuth } from "@/lib/firebaseAdmin";
+import { adminDb } from "@/lib/firebaseAdminApp";
+import { adminAuth } from "@/lib/firebaseAdminAuth";
 
 async function verifyAdmin(request: NextRequest): Promise<boolean> {
   const authHeader = request.headers.get("Authorization");

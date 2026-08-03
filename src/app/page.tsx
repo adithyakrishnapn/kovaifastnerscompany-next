@@ -1,6 +1,6 @@
 import Link from "next/link";
 import HeaderCarousel from "@/components/HeaderCarousel";
-import { adminDb } from "@/lib/firebaseAdmin";
+import { adminDb } from "@/lib/firebaseAdminApp";
 import { FieldValue } from "firebase-admin/firestore";
 
 export default async function Home() {

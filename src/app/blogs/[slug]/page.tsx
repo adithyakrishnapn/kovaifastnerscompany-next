@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBlogBySlug } from "@/lib/blogs";
-import { adminDb } from "@/lib/firebaseAdmin";
+import { adminDb } from "@/lib/firebaseAdminApp";
 import { FieldValue } from "firebase-admin/firestore";
 import BlogImage from "@/components/BlogImage";
 

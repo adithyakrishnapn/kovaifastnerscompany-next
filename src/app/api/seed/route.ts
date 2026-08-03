@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb, adminAuth } from "@/lib/firebaseAdmin";
+import { adminDb } from "@/lib/firebaseAdminApp";
+import { adminAuth } from "@/lib/firebaseAdminAuth";
 
 const SEED_PRODUCTS = [
   // Special Fasteners

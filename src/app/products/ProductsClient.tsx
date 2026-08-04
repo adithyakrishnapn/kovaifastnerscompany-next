@@ -71,7 +71,7 @@ export default function ProductsClient({ initialProducts }: ProductsClientProps)
                         <Link href={`/contact?name=${encodeURIComponent(product.name)}`}>
                           <img 
                             className="w-100 h-100 object-fit-cover transition-transform" 
-                            src={product.imageUrl} 
+                            src={product.imageUrl || "/img/final/1.png"} 
                             alt={product.name} 
                             style={{ transition: "transform 0.4s ease" }}
                           />

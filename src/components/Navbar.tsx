@@ -39,7 +39,7 @@ export default function Navbar() {
           aria-expanded={isOpen}
           aria-label="Toggle navigation"
         >
-          <span className="navbar-toggler-icon"></span>
+          <i className={`bi ${isOpen ? "bi-x-lg" : "bi-list"}`} style={{ fontSize: "1.5rem" }}></i>
         </button>
         <div className={`collapse navbar-collapse ${isOpen ? "show" : ""}`} id="navbarCollapse">
           <div className="navbar-nav ms-auto">

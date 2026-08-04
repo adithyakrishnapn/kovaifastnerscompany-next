@@ -21,6 +21,7 @@ interface Product {
   name: string;
   description: string;
   category: string;
+  imageUrl?: string;
   price?: number;
   createdAt: string;
 }
@@ -29,10 +30,12 @@ export default function AdminProducts() {
   const { user, loading } = useAuth();
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
+  const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
     category: "",
+    imageUrl: "",
     price: "",
   });
   const [isLoading, setIsLoading] = useState(false);
@@ -73,11 +76,31 @@ export default function AdminProducts() {
     setIsLoading(true);
 
     try {
+      let imageUrl = formData.imageUrl.trim();
+
+      if (selectedImageFile) {
+        const uploadResponse = await fetch(
+          `/api/products/upload?filename=${encodeURIComponent(selectedImageFile.name)}`,
+          {
+            method: "POST",
+            body: selectedImageFile,
+          }
+        );
+
+        if (!uploadResponse.ok) {
+          throw new Error("Failed to upload product image");
+        }
+
+        const uploadedBlob = await uploadResponse.json();
+        imageUrl = uploadedBlob.url;
+      }
+
       if (editingId) {
         await updateDoc(doc(db, "products", editingId), {
           name: formData.name,
           description: formData.description,
           category: formData.category,
+          imageUrl,
           price: formData.price ? parseFloat(formData.price) : null,
         });
         setEditingId(null);
@@ -86,11 +109,13 @@ export default function AdminProducts() {
           name: formData.name,
           description: formData.description,
           category: formData.category,
+          imageUrl,
           price: formData.price ? parseFloat(formData.price) : null,
           createdAt: new Date().toISOString(),
         });
       }
-      setFormData({ name: "", description: "", category: "", price: "" });
+      setFormData({ name: "", description: "", category: "", imageUrl: "", price: "" });
+      setSelectedImageFile(null);
       fetchProducts();
     } catch (error) {
       console.error("Error saving product:", error);
@@ -104,6 +129,7 @@ export default function AdminProducts() {
       name: product.name,
       description: product.description,
       category: product.category,
+      imageUrl: product.imageUrl || "",
       price: product.price?.toString() || "",
     });
     setEditingId(product.id);
@@ -233,6 +259,48 @@ export default function AdminProducts() {
                       </div>
 
                       <div className="mb-3">
+                        <label htmlFor="productImage" className="form-label">
+                          Product Image File
+                        </label>
+                        <input
+                          type="file"
+                          className="form-control"
+                          id="productImage"
+                          accept="image/jpeg, image/png, image/webp, image/gif"
+                          onChange={(e) => setSelectedImageFile(e.target.files?.[0] || null)}
+                          disabled={isLoading}
+                        />
+                        <small className="form-text text-muted">
+                          Upload an image here to store it in Vercel Blob, or use the image URL field below.
+                        </small>
+                        {selectedImageFile && (
+                          <div className="mt-2 small text-success">
+                            Selected: {selectedImageFile.name}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mb-3">
+                        <label htmlFor="imageUrl" className="form-label">
+                          Image URL
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          id="imageUrl"
+                          placeholder="e.g. /img/final/1.png or a Vercel Blob URL"
+                          value={formData.imageUrl}
+                          onChange={(e) =>
+                            setFormData({ ...formData, imageUrl: e.target.value })
+                          }
+                          disabled={isLoading}
+                        />
+                        <small className="form-text text-muted">
+                          Leave this blank for now if you plan to add image storage later.
+                        </small>
+                      </div>
+
+                      <div className="mb-3">
                         <label htmlFor="description" className="form-label">
                           Description
                         </label>
@@ -274,8 +342,10 @@ export default function AdminProducts() {
                               name: "",
                               description: "",
                               category: "",
+                              imageUrl: "",
                               price: "",
                             });
+                            setSelectedImageFile(null);
                           }}
                         >
                           Cancel

@@ -1,4 +1,6 @@
 import { adminDb } from "./firebaseAdminApp";
+import { db as clientDb } from "./firebase";
+import { collection, getDocs, orderBy, query } from "firebase/firestore";
 
 export interface DbProduct {
   id: string;
@@ -200,8 +202,36 @@ const DEFAULT_PRODUCTS: DbProduct[] = [
 
 export async function getProducts(): Promise<DbProduct[]> {
   if (!adminDb) {
-    console.log("Using default products (Firebase Admin SDK not initialized)");
-    return DEFAULT_PRODUCTS;
+    try {
+      const productsSnap = await getDocs(
+        query(collection(clientDb, "products"), orderBy("createdAt", "desc"))
+      );
+
+      if (productsSnap.empty) {
+        return DEFAULT_PRODUCTS;
+      }
+
+      const items: DbProduct[] = [];
+      productsSnap.forEach((doc) => {
+        const data = doc.data();
+        items.push({
+          id: doc.id,
+          name: data.name || "",
+          description: data.description || "",
+          category: data.category || "General",
+          imageUrl: data.imageUrl || data.img || "/img/final/1.png",
+          size: data.size || "",
+          length: data.length || "",
+          price: data.price !== undefined ? Number(data.price) : undefined,
+          createdAt: data.createdAt || new Date().toISOString(),
+        });
+      });
+
+      return items;
+    } catch (error) {
+      console.error("Error fetching products from client Firestore:", error);
+      return DEFAULT_PRODUCTS;
+    }
   }
 
   try {

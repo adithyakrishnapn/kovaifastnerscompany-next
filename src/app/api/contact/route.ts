@@ -62,10 +62,11 @@ export async function POST(request: NextRequest) {
 
     if (smtpHost && smtpPort && smtpUser && smtpPass) {
       const nodemailer = await import("nodemailer");
+      const isSecure = parseInt(smtpPort) === 465;
       const transporter = nodemailer.createTransport({
         host: smtpHost,
         port: parseInt(smtpPort),
-        secure: false, // Port 587 uses STARTTLS
+        secure: isSecure, // true for port 465, false for 587
         auth: {
           user: smtpUser,
           pass: smtpPass,
@@ -75,6 +76,7 @@ export async function POST(request: NextRequest) {
         },
       });
 
+      // Send enquiry notification to Kovai Fastners
       await transporter.sendMail({
         from: `"${name}" <${smtpUser}>`,
         to: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
@@ -91,11 +93,33 @@ export async function POST(request: NextRequest) {
           <p><small>Submitted at: ${new Date().toISOString()}</small></p>
         `,
       });
+
+      // Send auto-reply confirmation to the customer
+      await transporter.sendMail({
+        from: `"Kovai Fastners" <${smtpUser}>`,
+        to: email,
+        replyTo: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
+        subject: "Thank you for contacting Kovai Fastners",
+        html: `
+          <h2>Thank you for contacting Kovai Fastners</h2>
+          <p>Dear ${name},</p>
+          <p>We have received your enquiry regarding "<strong>${subject}</strong>".</p>
+          <p>Our team is reviewing your message and we will get back to you soon.</p>
+          <br>
+          <p>Best regards,</p>
+          <p><strong>Kovai Fastners Team</strong></p>
+          <hr>
+          <p><small>This is an automated response. Please do not reply directly to this email.</small></p>
+        `,
+      });
     } else if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY);
+      const contactEmail = process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com";
+      
+      // Send enquiry notification to Kovai Fastners
       await resend.emails.send({
         from: "noreply@kovaifastnerscompany.com",
-        to: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
+        to: contactEmail,
         replyTo: email,
         subject: `New Contact Form Submission: ${subject}`,
         html: `
@@ -107,6 +131,25 @@ export async function POST(request: NextRequest) {
           <p>${message.replace(/\n/g, "<br>")}</p>
           <hr>
           <p><small>Submitted at: ${new Date().toISOString()}</small></p>
+        `,
+      });
+
+      // Send auto-reply confirmation to the customer
+      await resend.emails.send({
+        from: "noreply@kovaifastnerscompany.com",
+        to: email,
+        replyTo: contactEmail,
+        subject: "Thank you for contacting Kovai Fastners",
+        html: `
+          <h2>Thank you for contacting Kovai Fastners</h2>
+          <p>Dear ${name},</p>
+          <p>We have received your enquiry regarding "<strong>${subject}</strong>".</p>
+          <p>Our team is reviewing your message and we will get back to you soon.</p>
+          <br>
+          <p>Best regards,</p>
+          <p><strong>Kovai Fastners Team</strong></p>
+          <hr>
+          <p><small>This is an automated response. Please do not reply directly to this email.</small></p>
         `,
       });
     }

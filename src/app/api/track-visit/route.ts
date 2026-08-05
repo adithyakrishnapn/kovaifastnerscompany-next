@@ -101,10 +101,10 @@ export async function POST(request: NextRequest) {
     `;
 
     // Send email using SMTP (Nodemailer) or fallback to Resend
-    const smtpHost = process.env.SMTP_HOST;
-    const smtpPort = process.env.SMTP_PORT;
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
+    const smtpHost = process.env.SMTP_HOST?.replace(/['"]/g, "");
+    const smtpPort = process.env.SMTP_PORT?.replace(/['"]/g, "");
+    const smtpUser = process.env.SMTP_USER?.replace(/['"]/g, "");
+    const smtpPass = process.env.SMTP_PASS?.replace(/['"]/g, "");
 
     if (smtpHost && smtpPort && smtpUser && smtpPass) {
       const nodemailer = await import("nodemailer");

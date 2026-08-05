@@ -16,21 +16,18 @@ export default function VisitorTracker() {
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
       };
 
+      // Set the visited flag immediately to prevent duplicate requests on page navigation or refresh
+      localStorage.setItem("kovai_visited", "true");
+
       fetch("/api/track-visit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(details),
-      })
-        .then((res) => {
-          if (res.ok) {
-            localStorage.setItem("kovai_visited", "true");
-          }
-        })
-        .catch((err) => {
-          console.error("Error sending visitor tracking details:", err);
-        });
+      }).catch((err) => {
+        console.error("Error sending visitor tracking details:", err);
+      });
     }
   }, []);
 

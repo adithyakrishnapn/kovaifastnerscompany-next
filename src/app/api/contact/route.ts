@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { adminDb } from "@/lib/firebaseAdmin";
+import { adminDb } from "@/lib/firebaseAdminApp";
 
 interface ContactFormData {
   name: string;
@@ -55,10 +55,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Send email using SMTP (Nodemailer) or fallback to Resend
-    const smtpHost = process.env.SMTP_HOST;
-    const smtpPort = process.env.SMTP_PORT;
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
+    const smtpHost = process.env.SMTP_HOST?.replace(/['"]/g, "");
+    const smtpPort = process.env.SMTP_PORT?.replace(/['"]/g, "");
+    const smtpUser = process.env.SMTP_USER?.replace(/['"]/g, "");
+    const smtpPass = process.env.SMTP_PASS?.replace(/['"]/g, "");
 
     if (smtpHost && smtpPort && smtpUser && smtpPass) {
       const nodemailer = await import("nodemailer");
@@ -77,81 +77,98 @@ export async function POST(request: NextRequest) {
       });
 
       // Send enquiry notification to Kovai Fastners
-      await transporter.sendMail({
-        from: `"${name}" <${smtpUser}>`,
-        to: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
-        replyTo: email,
-        subject: `Contact Form - Kovai Fastners: ${subject}`,
-        html: `
-          <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Subject:</strong> ${subject}</p>
-          <h3>Message:</h3>
-          <p>${message.replace(/\n/g, "<br>")}</p>
-          <hr>
-          <p><small>Submitted at: ${new Date().toISOString()}</small></p>
-        `,
-      });
+      try {
+        await transporter.sendMail({
+          from: `"Kovai Fastners Website" <${smtpUser}>`,
+          to: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
+          subject: `Contact Form - Kovai Fastners: ${subject}`,
+          html: `
+            <h2>New Contact Form Submission</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+            <p><strong>Subject:</strong> ${subject}</p>
+            <h3>Message:</h3>
+            <p>${message.replace(/\n/g, "<br>")}</p>
+            <hr>
+            <p><small>Submitted at: ${new Date().toISOString()}</small></p>
+          `,
+        });
+      } catch (notificationError) {
+        console.error("Failed to send enquiry notification to company:", notificationError);
+        throw notificationError; // Re-throw to trigger the 500 block since company must get the email
+      }
 
       // Send auto-reply confirmation to the customer
-      await transporter.sendMail({
-        from: `"Kovai Fastners" <${smtpUser}>`,
-        to: email,
-        replyTo: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
-        subject: "Thank you for contacting Kovai Fastners",
-        html: `
-          <h2>Thank you for contacting Kovai Fastners</h2>
-          <p>Dear ${name},</p>
-          <p>We have received your enquiry regarding "<strong>${subject}</strong>".</p>
-          <p>Our team is reviewing your message and we will get back to you soon.</p>
-          <br>
-          <p>Best regards,</p>
-          <p><strong>Kovai Fastners Team</strong></p>
-          <hr>
-          <p><small>This is an automated response. Please do not reply directly to this email.</small></p>
-        `,
-      });
+      try {
+        await transporter.sendMail({
+          from: `"Kovai Fastners" <${smtpUser}>`,
+          to: email,
+          subject: "Thank you for contacting Kovai Fastners",
+          html: `
+            <h2>Thank you for contacting Kovai Fastners</h2>
+            <p>Dear ${name},</p>
+            <p>We have received your enquiry regarding "<strong>${subject}</strong>".</p>
+            <p>Our team is reviewing your message and we will get back to you soon.</p>
+            <br>
+            <p>Best regards,</p>
+            <p><strong>Kovai Fastners Team</strong></p>
+            <hr>
+            <p><small>This is an automated response. Please do not reply directly to this email.</small></p>
+          `,
+        });
+      } catch (replyError) {
+        // Log the error but do not fail the request if the auto-reply fails (e.g. invalid customer email)
+        console.error("Failed to send customer auto-reply confirmation:", replyError);
+      }
     } else if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       const contactEmail = process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com";
       
       // Send enquiry notification to Kovai Fastners
-      await resend.emails.send({
-        from: "noreply@kovaifastnerscompany.com",
-        to: contactEmail,
-        replyTo: email,
-        subject: `New Contact Form Submission: ${subject}`,
-        html: `
-          <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Subject:</strong> ${subject}</p>
-          <h3>Message:</h3>
-          <p>${message.replace(/\n/g, "<br>")}</p>
-          <hr>
-          <p><small>Submitted at: ${new Date().toISOString()}</small></p>
-        `,
-      });
+      try {
+        await resend.emails.send({
+          from: "noreply@kovaifastnerscompany.com",
+          to: contactEmail,
+          replyTo: email,
+          subject: `New Contact Form Submission: ${subject}`,
+          html: `
+            <h2>New Contact Form Submission</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Subject:</strong> ${subject}</p>
+            <h3>Message:</h3>
+            <p>${message.replace(/\n/g, "<br>")}</p>
+            <hr>
+            <p><small>Submitted at: ${new Date().toISOString()}</small></p>
+          `,
+        });
+      } catch (notificationError) {
+        console.error("Failed to send enquiry via Resend:", notificationError);
+        throw notificationError;
+      }
 
       // Send auto-reply confirmation to the customer
-      await resend.emails.send({
-        from: "noreply@kovaifastnerscompany.com",
-        to: email,
-        replyTo: contactEmail,
-        subject: "Thank you for contacting Kovai Fastners",
-        html: `
-          <h2>Thank you for contacting Kovai Fastners</h2>
-          <p>Dear ${name},</p>
-          <p>We have received your enquiry regarding "<strong>${subject}</strong>".</p>
-          <p>Our team is reviewing your message and we will get back to you soon.</p>
-          <br>
-          <p>Best regards,</p>
-          <p><strong>Kovai Fastners Team</strong></p>
-          <hr>
-          <p><small>This is an automated response. Please do not reply directly to this email.</small></p>
-        `,
-      });
+      try {
+        await resend.emails.send({
+          from: "noreply@kovaifastnerscompany.com",
+          to: email,
+          replyTo: contactEmail,
+          subject: "Thank you for contacting Kovai Fastners",
+          html: `
+            <h2>Thank you for contacting Kovai Fastners</h2>
+            <p>Dear ${name},</p>
+            <p>We have received your enquiry regarding "<strong>${subject}</strong>".</p>
+            <p>Our team is reviewing your message and we will get back to you soon.</p>
+            <br>
+            <p>Best regards,</p>
+            <p><strong>Kovai Fastners Team</strong></p>
+            <hr>
+            <p><small>This is an automated response. Please do not reply directly to this email.</small></p>
+          `,
+        });
+      } catch (replyError) {
+        console.error("Failed to send Resend customer auto-reply:", replyError);
+      }
     }
 
     return NextResponse.json(

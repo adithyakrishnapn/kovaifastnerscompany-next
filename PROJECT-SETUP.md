@@ -142,6 +142,7 @@ FIREBASE_DATABASE_URL=https://your_project.firebaseio.com
 # Email Service (Resend)
 RESEND_API_KEY=your_resend_api_key
 CONTACT_EMAIL=kovaifastners@yahoo.com
+VISITOR_NOTIFICATION_EMAIL=websitecrackerkfc@gmail.com
 
 # Application
 NEXT_PUBLIC_APP_URL=http://localhost:3000

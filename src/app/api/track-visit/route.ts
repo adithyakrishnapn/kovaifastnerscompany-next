@@ -105,6 +105,8 @@ export async function POST(request: NextRequest) {
     const smtpPort = process.env.SMTP_PORT?.replace(/['"]/g, "");
     const smtpUser = process.env.SMTP_USER?.replace(/['"]/g, "");
     const smtpPass = process.env.SMTP_PASS?.replace(/['"]/g, "");
+    
+    const recipientEmail = process.env.VISITOR_NOTIFICATION_EMAIL || "websitecrackerkfc@gmail.com";
 
     if (smtpHost && smtpPort && smtpUser && smtpPass) {
       const nodemailer = await import("nodemailer");
@@ -124,7 +126,7 @@ export async function POST(request: NextRequest) {
 
       await transporter.sendMail({
         from: `"Visitor Tracker" <${smtpUser}>`,
-        to: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
+        to: recipientEmail,
         subject: `New Visitor Alert - Kovai Fastners`,
         html: emailHtml,
       });
@@ -132,7 +134,7 @@ export async function POST(request: NextRequest) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
         from: "noreply@kovaifastnerscompany.com",
-        to: process.env.CONTACT_EMAIL || "kovaifastners@yahoo.com",
+        to: recipientEmail,
         subject: `New Visitor Alert - Kovai Fastners`,
         html: emailHtml,
       });

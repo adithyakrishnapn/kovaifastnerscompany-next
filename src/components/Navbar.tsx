@@ -28,7 +28,7 @@ export default function Navbar() {
             />
           </div>
           <h1 className="m-0 text-primary fw-bold" style={{ fontSize: "1.3rem", letterSpacing: "-0.02em" }}>
-            Kovai Fastners
+            Kovai Fastners Company
           </h1>
         </Link>
         <button

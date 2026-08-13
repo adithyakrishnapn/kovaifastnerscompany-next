@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { adminDb } from "@/lib/firebaseAdminApp";
+import { FieldValue } from "firebase-admin/firestore";
 
 interface TrackerData {
   userAgent: string;
@@ -13,6 +15,17 @@ export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as TrackerData;
     const { userAgent, language, referrer, screenResolution, timezone } = body;
+
+    // Increment unique website views in Firestore
+    if (adminDb) {
+      try {
+        await adminDb.collection("analytics").doc("counters").set({
+          views: FieldValue.increment(1)
+        }, { merge: true });
+      } catch (dbError) {
+        console.error("Failed to increment views in database:", dbError);
+      }
+    }
 
     // Get IP address from headers
     const ip =

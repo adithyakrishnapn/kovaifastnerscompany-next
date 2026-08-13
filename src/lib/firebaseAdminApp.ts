@@ -6,15 +6,20 @@ const initializeAdmin = (): App => {
     return getApp();
   }
 
+  const cleanEnvVar = (val: string | undefined): string | undefined => {
+    if (!val) return undefined;
+    return val.replace(/['"]/g, "").trim();
+  };
+
   const serviceAccount: ServiceAccount = {
-    projectId: process.env.FIREBASE_PROJECT_ID,
-    privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-    clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+    projectId: cleanEnvVar(process.env.FIREBASE_PROJECT_ID),
+    privateKey: cleanEnvVar(process.env.FIREBASE_PRIVATE_KEY)?.replace(/\\n/g, "\n"),
+    clientEmail: cleanEnvVar(process.env.FIREBASE_CLIENT_EMAIL),
   };
 
   return initializeApp({
     credential: cert(serviceAccount),
-    databaseURL: process.env.FIREBASE_DATABASE_URL,
+    databaseURL: cleanEnvVar(process.env.FIREBASE_DATABASE_URL),
   });
 };
 

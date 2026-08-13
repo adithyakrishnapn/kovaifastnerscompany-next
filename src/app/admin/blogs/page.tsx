@@ -181,6 +181,7 @@ export default function AdminBlogs() {
           author: formData.author,
           coverImage: formData.coverImage,
           status: formData.status,
+          views: 0,
           createdAt: now,
           updatedAt: now,
           ...(formData.status === "published" ? { publishedAt: now } : {}),

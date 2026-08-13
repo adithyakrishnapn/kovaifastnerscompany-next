@@ -1,20 +1,7 @@
 import Link from "next/link";
 import HeaderCarousel from "@/components/HeaderCarousel";
-import { adminDb } from "@/lib/firebaseAdminApp";
-import { FieldValue } from "firebase-admin/firestore";
 
 export default async function Home() {
-  // Increment website view count in the background
-  if (adminDb) {
-    try {
-      await adminDb.collection("analytics").doc("counters").set({
-        views: FieldValue.increment(1)
-      }, { merge: true });
-    } catch (err) {
-      console.error("Failed to increment views counter:", err);
-    }
-  }
-
   return (
     <>
       {/* Header Start */}

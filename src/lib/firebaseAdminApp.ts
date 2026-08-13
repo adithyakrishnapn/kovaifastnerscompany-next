@@ -24,6 +24,8 @@ const initializeAdmin = (): App => {
 };
 
 let adminApp: App | null = null;
+let adminInitError: string | null = null;
+
 if (
   typeof process !== "undefined" &&
   process.env.FIREBASE_PRIVATE_KEY &&
@@ -31,10 +33,13 @@ if (
 ) {
   try {
     adminApp = initializeAdmin();
-  } catch (error) {
+  } catch (error: any) {
+    adminInitError = error?.message || String(error);
     console.warn("⚠️ Failed to initialize Firebase Admin SDK (possibly due to placeholder credentials):", error);
   }
+} else {
+  adminInitError = `Missing environment variables. FIREBASE_PRIVATE_KEY=${!!process.env.FIREBASE_PRIVATE_KEY}, FIREBASE_CLIENT_EMAIL=${!!process.env.FIREBASE_CLIENT_EMAIL}`;
 }
 
 export const adminDb = adminApp ? getFirestore(adminApp) : null;
-export { adminApp };
+export { adminApp, adminInitError };

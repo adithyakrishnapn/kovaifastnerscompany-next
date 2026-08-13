@@ -35,6 +35,13 @@ export default function AdminDashboard() {
         if (res.ok) {
           const data = await res.json();
           setStats(data);
+        } else {
+          try {
+            const errData = await res.json();
+            console.error("Failed to load admin stats. Server response:", errData);
+          } catch (_) {
+            console.error("Failed to load admin stats. Status:", res.status);
+          }
         }
       } catch (err) {
         console.error("Failed to load admin stats:", err);

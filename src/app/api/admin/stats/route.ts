@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebaseAdminApp";
+import { adminDb, adminInitError } from "@/lib/firebaseAdminApp";
 import { adminAuth } from "@/lib/firebaseAdminAuth";
 
 async function verifyAdmin(request: NextRequest): Promise<boolean> {
@@ -29,7 +29,17 @@ export async function GET(request: NextRequest) {
 
     if (!adminDb) {
       return NextResponse.json(
-        { error: "Firebase Admin SDK not initialized" },
+        { 
+          error: "Firebase Admin SDK not initialized",
+          initError: adminInitError,
+          debug: {
+            hasProjectId: !!process.env.FIREBASE_PROJECT_ID,
+            hasPrivateKey: !!process.env.FIREBASE_PRIVATE_KEY,
+            privateKeyLength: process.env.FIREBASE_PRIVATE_KEY?.length || 0,
+            hasClientEmail: !!process.env.FIREBASE_CLIENT_EMAIL,
+            hasDbUrl: !!process.env.FIREBASE_DATABASE_URL
+          }
+        },
         { status: 500 }
       );
     }
@@ -66,10 +76,15 @@ export async function GET(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching stats:", error);
     return NextResponse.json(
-      { error: "Failed to fetch dashboard statistics" },
+      { 
+        error: "Failed to fetch dashboard statistics",
+        details: error?.message || String(error),
+        stack: error?.stack,
+        initError: adminInitError
+      },
       { status: 500 }
     );
   }

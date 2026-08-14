@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { adminDb } from "@/lib/firebaseAdminApp";
-import { FieldValue } from "firebase-admin/firestore";
+import { adminDb, FieldValue } from "@/lib/firebaseAdminApp";
 
 interface TrackerData {
   userAgent: string;

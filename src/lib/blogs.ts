@@ -168,7 +168,7 @@ export async function getBlogs(): Promise<BlogPost[]> {
     }
 
     const blogs: BlogPost[] = [];
-    blogsSnap.forEach((doc) => {
+    blogsSnap.forEach((doc: any) => {
       blogs.push({
         id: doc.id,
         ...doc.data(),
@@ -205,7 +205,7 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
     }
 
     let blog: BlogPost | null = null;
-    blogsSnap.forEach((doc) => {
+    blogsSnap.forEach((doc: any) => {
       blog = {
         id: doc.id,
         ...doc.data(),

@@ -212,7 +212,7 @@ export async function getProducts(): Promise<DbProduct[]> {
       }
 
       const items: DbProduct[] = [];
-      productsSnap.forEach((doc) => {
+      productsSnap.forEach((doc: any) => {
         const data = doc.data();
         items.push({
           id: doc.id,
@@ -245,7 +245,7 @@ export async function getProducts(): Promise<DbProduct[]> {
     }
 
     const items: DbProduct[] = [];
-    productsSnap.forEach((doc) => {
+    productsSnap.forEach((doc: any) => {
       const data = doc.data();
       items.push({
         id: doc.id,

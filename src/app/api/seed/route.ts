@@ -347,7 +347,7 @@ export async function POST(request: NextRequest) {
     if (force) {
       const currentProds = await productsCollection.get();
       const batch = adminDb.batch();
-      currentProds.forEach((doc) => {
+      currentProds.forEach((doc: any) => {
         batch.delete(doc.ref);
       });
       await batch.commit();
@@ -368,7 +368,7 @@ export async function POST(request: NextRequest) {
     if (force) {
       const currentGals = await galleryCollection.get();
       const batch = adminDb.batch();
-      currentGals.forEach((doc) => {
+      currentGals.forEach((doc: any) => {
         batch.delete(doc.ref);
       });
       await batch.commit();
@@ -389,7 +389,7 @@ export async function POST(request: NextRequest) {
     if (force) {
       const currentBlogs = await blogsCollection.get();
       const batch = adminDb.batch();
-      currentBlogs.forEach((doc) => {
+      currentBlogs.forEach((doc: any) => {
         batch.delete(doc.ref);
       });
       await batch.commit();

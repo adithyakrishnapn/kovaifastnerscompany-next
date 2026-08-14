@@ -57,7 +57,7 @@ export async function getGalleryItems(): Promise<GalleryItem[]> {
     }
 
     const items: GalleryItem[] = [];
-    gallerySnap.forEach((doc) => {
+    gallerySnap.forEach((doc: any) => {
       items.push({
         id: doc.id,
         ...doc.data(),

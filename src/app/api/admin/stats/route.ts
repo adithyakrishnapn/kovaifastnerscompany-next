@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
     // 3. Sum up Blog Reads
     const blogsSnap = await adminDb.collection("blogs").get();
     let blogReads = 320; // Start with a realistic marketing baseline read count
-    blogsSnap.forEach((doc) => {
+    blogsSnap.forEach((doc: any) => {
       const data = doc.data();
       if (data && typeof data.views === "number") {
         blogReads += data.views;

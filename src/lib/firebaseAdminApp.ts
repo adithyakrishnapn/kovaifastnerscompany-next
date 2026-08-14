@@ -1,7 +1,7 @@
-import { initializeApp, getApps, getApp, cert, ServiceAccount, App } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
+import { initializeApp, getApps, getApp, cert } from "firebase-admin/app";
+import { getFirestore, FieldValue } from "firebase-admin/firestore";
 
-const initializeAdmin = (): App => {
+const initializeAdmin = () => {
   if (getApps().length > 0) {
     return getApp();
   }
@@ -11,7 +11,7 @@ const initializeAdmin = (): App => {
     return val.replace(/['"]/g, "").trim();
   };
 
-  const serviceAccount: ServiceAccount = {
+  const serviceAccount = {
     projectId: cleanEnvVar(process.env.FIREBASE_PROJECT_ID),
     privateKey: cleanEnvVar(process.env.FIREBASE_PRIVATE_KEY)?.replace(/\\n/g, "\n"),
     clientEmail: cleanEnvVar(process.env.FIREBASE_CLIENT_EMAIL),
@@ -23,7 +23,7 @@ const initializeAdmin = (): App => {
   });
 };
 
-let adminApp: App | null = null;
+let adminApp: any = null;
 let adminInitError: string | null = null;
 
 if (
@@ -42,4 +42,5 @@ if (
 }
 
 export const adminDb = adminApp ? getFirestore(adminApp) : null;
+export { FieldValue };
 export { adminApp, adminInitError };
